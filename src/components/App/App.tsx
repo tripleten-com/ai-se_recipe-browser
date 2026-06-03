@@ -1,16 +1,26 @@
-import { useState } from "react";
-
-import { recipes } from "../../data/recipes";
+import { allRecipes } from "../../data/recipes";
 import Header from "../Header/Header";
 import RecipeList from "../RecipeList/RecipeList";
 import "./App.css";
+import { useState } from "react";
+import { useEffect } from "react";
+import type { Recipe } from "../../types";
 
 function App() {
   const [favorites, setFavorites] = useState(new Set<string>());
   const [query, setQuery] = useState("");
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
   const filteredRecipes = recipes.filter((recipe) =>
     recipe.title.toLowerCase().includes(query.toLowerCase()),
   );
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setRecipes(allRecipes);
+      setIsLoading(false);
+    }, 500);
+  }, []);
 
   function handleToggleFavorite(id: string) {
     const newSet = new Set(favorites);
@@ -35,11 +45,15 @@ function App() {
             onChange={(e) => setQuery(e.target.value)}
             className="app__search"
           />
-          <RecipeList
-            recipes={filteredRecipes}
-            onToggleFavorite={handleToggleFavorite}
-            favorites={favorites}
-          />
+          {isLoading ? (
+            <p className="app__loading">Loading recipes...</p>
+          ) : (
+            <RecipeList
+              recipes={filteredRecipes}
+              onToggleFavorite={handleToggleFavorite}
+              favorites={favorites}
+            />
+          )}
         </div>
       </main>
     </div>
