@@ -1,11 +1,20 @@
-# Recipe Browser
+# Recipe Browser Solutions
 
-This is the starting code for the Managing State and Side Effects chapter in TripleTen's AI-Assisted Software Engineering program.
+This is the solution branch for the Managing State and Side Effects chapter in TripleTen's AI-Assisted Software Engineering program. It contains a solution for the entire chapter as well as a collection of solution snapshots for each lesson.
 
-## Tests
-
-Tests for each lesson are found in `tests/` and can be run with `node tests/lesson-01.js`. Replace `01` with the lesson number.
-
-## Solutions
-
-Solutions can be found in the `solutions` branch.
+```
+snapshots/
+  ├── lesson-02
+  │   ├── App.tsx
+  │   ├── RecipeCard.tsx
+  │   └── RecipeList.tsx
+  ├── lesson-03
+  │   └── App.tsx
+  ├── lesson-04
+  │   ├── App.tsx
+  │   └── recipes.ts
+  ├── lesson-05
+  │   └── App.tsx
+  └── lesson-06
+      └── App.tsx
+```
