@@ -6,6 +6,7 @@
   display: flex;
   flex-direction: column;
   transition: box-shadow 0.15s ease;
+  position: relative;
 }
 
 .recipe-card:hover {
@@ -44,4 +45,17 @@
   line-height: 1.43;
   flex: 1;
   letter-spacing: -0.15px;
+}
+
+.recipe-card__favorite {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.recipe-card__favorite:hover {
+  opacity: 40%;
 }
