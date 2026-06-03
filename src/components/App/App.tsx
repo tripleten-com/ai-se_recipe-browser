@@ -7,7 +7,10 @@ import { useEffect } from "react";
 import type { Recipe } from "../../types";
 
 function App() {
-  const [favorites, setFavorites] = useState(new Set<string>());
+  const [favorites, setFavorites] = useState<Set<string>>(() => {
+    const stored = localStorage.getItem("favorites");
+    return stored ? new Set<string>(JSON.parse(stored)) : new Set<string>();
+  });
   const [query, setQuery] = useState("");
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const filteredRecipes = recipes.filter((recipe) =>
@@ -21,6 +24,11 @@ function App() {
       setIsLoading(false);
     }, 500);
   }, []);
+
+  useEffect(() => {
+    const favoritesJSON = JSON.stringify([...favorites]);
+    localStorage.setItem("favorites", favoritesJSON);
+  }, [favorites]);
 
   function handleToggleFavorite(id: string) {
     const newSet = new Set(favorites);
