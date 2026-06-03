@@ -6,7 +6,7 @@
 
 .app__main {
   flex: 1;
-  padding: 40px 24px;
+  padding: 48px 24px;
 }
 
 .app__container {
@@ -18,7 +18,9 @@
 }
 
 .app__heading {
-  font-size: 28px;
-  font-weight: 600;
   color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: 0.0703125px;
 }
