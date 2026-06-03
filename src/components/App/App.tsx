@@ -19,10 +19,12 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       setRecipes(allRecipes);
       setIsLoading(false);
+      console.log("Recipes loaded");
     }, 500);
+    return () => clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
