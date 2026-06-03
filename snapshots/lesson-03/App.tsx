@@ -1,8 +1,9 @@
+import { useState } from "react";
+
 import { recipes } from "../../data/recipes";
 import Header from "../Header/Header";
 import RecipeList from "../RecipeList/RecipeList";
 import "./App.css";
-import { useState } from "react";
 
 function App() {
   const [favorites, setFavorites] = useState(new Set<string>());
